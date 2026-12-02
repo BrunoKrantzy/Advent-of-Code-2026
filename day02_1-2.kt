@@ -13,15 +13,13 @@ fun main() {
     mapPattern['v'] = 6
 
     var rep1 = 0
-    val lgPat = 6
-    var numPat = 1
+    val lgPat = mapPattern.size
     var posInPat = 1
 
     inLines[0].forEach { color ->
         val vColor = mapPattern[color]
 
         if (vColor!! == posInPat) {
-            numPat++
             rep1 += lgPat
         }
         else if (vColor > posInPat) {
@@ -29,7 +27,6 @@ fun main() {
             posInPat = vColor
         }
         else {
-            numPat++
             val offset = (lgPat - posInPat) + vColor
             rep1 += offset
             posInPat = vColor
@@ -52,7 +49,7 @@ fun main() {
     rep2 -= difPattern
 
     mapNewPattern.forEach { _, i ->
-        rep2 += (lgPat-1) + lgPat * (i-1)
+        rep2 += lgPat-1 + lgPat * (i-1)
     }
     println("Prob_2 : $rep2")
 }
